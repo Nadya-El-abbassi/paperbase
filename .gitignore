@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# the PDFs belong to their publishers: do not push them to a public repository
+papers/
+# these contain full abstracts or page text
+data/reference_abstracts.json
+data/records.json
+data/papers_dataset.csv

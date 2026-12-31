@@ -1,0 +1,8 @@
+PyPDF2==3.0.1
+pandas>=2.0,<4
+wordninja==2.0.0
+Flask>=3.0,<4
+pycryptodome>=3.20
+# notebook and tests
+notebook>=7
+pytest>=8
