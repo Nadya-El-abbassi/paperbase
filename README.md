@@ -1,19 +1,84 @@
-# Paperbase: from scientific PDFs to a structured dataset
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="webapp/static/logo-dark.svg">
+    <img alt="Paperbase" src="webapp/static/logo.svg" width="380">
+  </picture>
+</p>
+
+<h1 align="center">From Scientific Papers to a Structured Research Dataset</h1>
+
+<p align="center">
+  <b>Paperbase turns a folder of research papers in PDF into structured data: it reads the text, extracts the title, authors, abstract, DOI and seven other fields with regular expressions and rules, and highlights each value on the page, for review in a web interface and export to CSV.</b>
+</p>
+
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <img alt="PyPDF2 3.0.1" src="https://img.shields.io/badge/PyPDF2-3.0.1-B3261E">
+  <img alt="Regex re" src="https://img.shields.io/badge/Regex-re-17203A">
+  <img alt="pandas 2+" src="https://img.shields.io/badge/pandas-2%2B-150458?logo=pandas&logoColor=white">
+  <img alt="Flask 3" src="https://img.shields.io/badge/Flask-3-3BABC3?logo=flask&logoColor=white">
+  <img alt="JavaScript ES modules" src="https://img.shields.io/badge/JavaScript-ES%20modules-E8B800?logo=javascript&logoColor=white">
+  <br>
+  <img alt="pdf.js 5.7" src="https://img.shields.io/badge/pdf.js-5.7-C2410C">
+  <img alt="Jupyter Notebook" src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white">
+  <img alt="pytest 33 tests" src="https://img.shields.io/badge/pytest-33%20tests-0A9EDC?logo=pytest&logoColor=white">
+  <img alt="Docker optional" src="https://img.shields.io/badge/Docker-optional-2496ED?logo=docker&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#technologies">Technologies</a> ·
+  <a href="#field-extraction">Field extraction</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#limits">Limits</a>
+</p>
 
 Author: **Nadya EL ABBASSI**
 
-## 1. Description and objectives
-
-Paperbase reads a folder of research papers in PDF format from different publishers (Elsevier, IEEE, MDPI, Springer, Taylor & Francis). It extracts their bibliographic information with regular expressions and simple rules, then writes one row per paper to a CSV file. A local website lets you search the papers, check each extracted value on the original PDF, correct it, and measure quality for each publisher.
-
-Objectives:
+## Objectives
 
 - Convert PDFs with different layouts into one common structure.
 - Keep the origin of each value: source file, page, rule used and source text.
 - Tell a field that is absent from the paper from a field that the rules failed to detect.
 - Measure the extraction quality for each publisher instead of assuming it.
 
-## 2. Technologies, libraries and frameworks
+## Features
+
+- **Extraction**: 11 fields per paper, from five publishers with different layouts.
+- **Traceability**: each value keeps its page, the rule used and the source text.
+- **Review**: values are highlighted on the original PDF. Mark them *Correct* or *Wrong* and correct them.
+- **Quality**: results compared for each publisher and each field.
+- **Search**: ranked search, filters and similar papers.
+- **Upload**: add new PDFs from the browser.
+- **Export**: CSV, CSV with your corrections, or BibTeX.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[PDF papers] --> B[Read the text<br>PyPDF2]
+    B --> C[Repair spaces<br>and hyphens]
+    C --> D[Extract 11 fields<br>regex and rules]
+    D --> E[Build and check<br>pandas]
+    E --> F[CSV dataset]
+    E --> G[Website<br>Flask and pdf.js]
+    G --> H[Manual review]
+    H --> I[Corrected CSV<br>and quality scores]
+```
+
+| Path | Content |
+|---|---|
+| `run_pipeline.py` | Runs the extraction and creates the CSV |
+| `notebook.ipynb` | Analysis and comparison between publishers |
+| `pipeline/` | PDF reading, regular expressions, extraction, dataset |
+| `webapp/` | Flask server and website |
+| `tests/` | Automated tests |
+| `data/papers_dataset.csv` | Final dataset, one row per paper |
+| `data/reference.json` | Expected values used to measure accuracy |
+
+## Technologies
 
 | Technology | Use in the project |
 |---|---|
@@ -32,7 +97,39 @@ Objectives:
 
 No AI model is used for the extraction.
 
-## 3. Resources and dependencies
+## Field extraction
+
+| Field | Main rule |
+|---|---|
+| Title | PDF metadata if the page confirms it, otherwise the largest text on the page |
+| Authors and affiliations | Lines between the title and the abstract, linked by superscript markers |
+| Corresponding author and email | One rule per publisher style: footnote, `Correspondence:`, `CONTACT`, envelope icon |
+| Abstract | Text from its heading to the keywords, the article history or the introduction |
+| Keywords | Text after `Keywords` or `Index Terms` |
+| DOI | Pattern `10.xxxx/...` on the first two pages, even when split over two lines |
+| Year | Online date first, then journal issue, then copyright line |
+| Journal and publisher | Banner, citation line, copyright line, DOI prefix, PDF metadata |
+
+A missing value is marked *absent from the paper* or *not detected by the rules*.
+
+**Dataset columns:** `source_file`, `title`, `journal`, `publisher`, `authors`, `affiliations`, `corresponding_author`, `corresponding_email`, `abstract`, `year`, `doi`, `keywords`, `raw_text`, `extraction_notes`, `publisher_method`, `author_affiliation_map`.
+
+## Results
+
+Measured on 12 papers from 5 publishers:
+
+| Measure | Result |
+|---|---|
+| Fields with a value | 132 of 132 |
+| Values that match the reference | 131 of 132 |
+
+The only error is one keyword, `multilayerperceptron`, where a space was lost. The rules were written using these same papers, so this score is optimistic.
+
+No single rule works for every publisher. The rule that finds the corresponding email in Elsevier papers succeeds on 4 of 4, and on none of the papers from the other four publishers. The notebook gives the full comparison.
+
+## Getting started
+
+### Requirements
 
 - Python 3.10 or later, and a recent web browser.
 - The Python packages listed in `requirements.txt`.
@@ -41,7 +138,7 @@ No AI model is used for the extraction.
 
 The PDFs belong to their publishers. They are in the submitted archive but not in the GitHub repository. After cloning from GitHub, add the PDFs to `papers/` first.
 
-## 4. Installation and use
+### Installation
 
 Open a terminal in the project folder.
 
@@ -70,13 +167,7 @@ Then open http://127.0.0.1:5000 in the browser. Press Ctrl+C in the terminal to 
 - Other papers folder: add its path after `run_pipeline.py`.
 - Other port: set the `PORT` environment variable before starting the website.
 
-**Using the website**
-
-- **Library**: search and filter the papers, add PDFs, export to CSV or BibTeX.
-- **Paper**: see the extracted values highlighted on the PDF, mark them *Correct* or *Wrong*, and correct them.
-- **Quality**: compare the results for each publisher and each field.
-
-## 5. Reproduce and test the results
+### Reproduce and test the results
 
 On Windows (on Linux or macOS, replace `.venv\Scripts\python` with `.venv/bin/python`):
 
@@ -90,25 +181,9 @@ On Windows (on Linux or macOS, replace `.venv\Scripts\python` with `.venv/bin/py
 - The second command runs the automated tests.
 - The third command opens the notebook with the full analysis.
 
-**Result on the 12 papers (5 publishers):** a value is found for all 132 fields, and 131 match the reference values. The only error is one keyword, `multilayerperceptron`, where a space was lost.
+## Limits
 
-## 6. Project structure
-
-| Path | Content |
-|---|---|
-| `run_pipeline.py` | Runs the extraction and creates the CSV |
-| `notebook.ipynb` | Analysis and comparison between publishers |
-| `pipeline/` | PDF reading, regular expressions, extraction, dataset |
-| `webapp/` | Flask server and website |
-| `tests/` | Automated tests |
-| `data/papers_dataset.csv` | Final dataset, one row per paper |
-| `data/reference.json` | Expected values used to measure accuracy |
-
-**Dataset columns:** `source_file`, `title`, `journal`, `publisher`, `authors`, `affiliations`, `corresponding_author`, `corresponding_email`, `abstract`, `year`, `doi`, `keywords`, `raw_text`, `extraction_notes`, `publisher_method`, `author_affiliation_map`.
-
-## 7. Limits
-
-- The rules were written using these 12 papers, so the score is optimistic. Other publishers may give more errors.
 - Scanned PDFs are not supported because they need OCR. They are kept in the dataset with a warning.
 - PyPDF2 can lose spaces or characters. These cases are reported in `extraction_notes` when they are detected.
 - The website has no login and is meant for local use only.
+- The rules may give more errors on publishers they have never seen.
