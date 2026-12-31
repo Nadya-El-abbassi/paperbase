@@ -133,12 +133,40 @@ No single rule works for every publisher. The rule that finds the corresponding 
 
 - Python 3.10 or later, and a recent web browser.
 - The Python packages listed in `requirements.txt`.
-- The research papers, in `papers/`, with one sub-folder per publisher (`papers/Elsevier/`, `papers/IEEE/`...).
+- The 12 research papers of the course: [papers folder on Google Drive](https://drive.google.com/drive/folders/1ES4v0O8t-N_psmmHsLLEVQcaPOtLx0kR?usp=sharing).
 - An internet connection for the installation only. No API key is needed.
 
-The PDFs belong to their publishers. They are in the submitted archive but not in the GitHub repository. After cloning from GitHub, add the PDFs to `papers/` first.
+### Step 1: get the project
 
-### Installation
+Use the submitted archive, or clone this repository.
+
+### Step 2: add the papers
+
+**With the submitted archive, skip this step:** the papers are already in `papers/`.
+
+The GitHub repository does not contain the PDFs, because they belong to their publishers. After cloning:
+
+1. Open the [papers folder on Google Drive](https://drive.google.com/drive/folders/1ES4v0O8t-N_psmmHsLLEVQcaPOtLx0kR?usp=sharing) and select **Download all**.
+2. Extract the downloaded archive.
+3. Copy the `papers` folder into the project folder, next to `run_pipeline.py`.
+
+The result must look like this:
+
+```
+paperbase/
+├── run_pipeline.py
+├── papers/
+│   ├── Elsevier/
+│   ├── IEEE/
+│   ├── MDPI/
+│   ├── Springer/
+│   └── Taylor&Francis/
+└── ...
+```
+
+If Google Drive creates several archives, extract them all into the same `papers` folder.
+
+### Step 3: install and run
 
 Open a terminal in the project folder.
 
@@ -177,7 +205,7 @@ On Windows (on Linux or macOS, replace `.venv\Scripts\python` with `.venv/bin/py
 .venv\Scripts\python -m notebook notebook.ipynb
 ```
 
-- The first command rebuilds `data/papers_dataset.csv` and prints the quality tables.
+- The first command rebuilds `data/papers_dataset.csv` and prints the quality tables. From a GitHub clone, the accuracy table has no abstract row (119 of 120 values match), because the reference abstracts are only in the submitted archive.
 - The second command runs the automated tests.
 - The third command opens the notebook with the full analysis.
 

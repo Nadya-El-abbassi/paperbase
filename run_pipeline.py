@@ -12,7 +12,7 @@ DATA = HERE / "data"
 def main():
     papers = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / "papers"
     if not papers.is_dir():
-        sys.exit(f"Folder not found: {papers}")
+        sys.exit(f"Folder not found: {papers}\nAdd the papers first: see 'Step 2: add the papers' in README.md.")
     DATA.mkdir(exist_ok=True)
 
     files = D.inventory(papers)
@@ -20,7 +20,7 @@ def main():
     print(files.groupby(["folder", "extension"]).size().to_string(), "\n\nExtracting")
     records = D.process_folder(papers, print)
     if not records:
-        sys.exit("No PDF found.")
+        sys.exit(f"No PDF found in {papers}\nSee 'Step 2: add the papers' in README.md.")
     D.save_json(DATA / "records.json", records)
     csv = DATA / "papers_dataset.csv"
     D.export_csv(D.to_frame(records), csv)
