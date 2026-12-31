@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperbase</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#/">Paperbase</a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="library">Library</a>
+    <a href="#/quality" data-nav="quality">Quality</a>
+  </nav>
+  <input id="search" type="search" placeholder="Search titles, authors, abstracts" aria-label="Search papers" autocomplete="off">
+  <button class="btn pen" id="add" type="button">Add PDFs</button>
+  <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="drop" hidden><p>Drop the PDFs to add them</p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
