@@ -34,7 +34,8 @@ h1,h2,h3,p,ul,ol{margin:0}
 
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;min-height:var(--bar);padding:0 24px;
   background:var(--paper);border-bottom:1px solid var(--line)}
-.brand{font:700 23px/1 var(--serif);color:var(--ink);text-decoration:none}
+.brand{display:block;flex:none;line-height:0}
+.brand img{display:block;height:32px;width:auto}
 nav{display:flex;gap:18px}
 nav a{padding:17px 0 14px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent}
 nav a:hover{color:var(--ink)}
@@ -193,7 +194,7 @@ td{padding:3px;text-align:center}
   .bar{flex-wrap:wrap;gap:0 14px;padding:0 16px 10px;align-content:center}
   nav{flex:1}
   nav a{padding:12px 0 8px}
-  .brand{font-size:21px}
+  .brand img{height:21px}
   nav{gap:12px;flex:1 1 auto}
   #search{order:9;flex:1 0 100%;max-width:none;height:38px}
   .bar{gap:0 12px}

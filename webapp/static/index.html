@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paperbase</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="#/">Paperbase</a>
+  <a class="brand" href="#/"><picture>
+    <source srcset="/static/logo-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="/static/logo.svg" alt="Paperbase" width="168" height="32">
+  </picture></a>
   <nav aria-label="Main">
     <a href="#/" data-nav="library">Library</a>
     <a href="#/quality" data-nav="quality">Quality</a>
